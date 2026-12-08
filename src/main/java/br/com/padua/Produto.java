@@ -1,7 +1,7 @@
 package br.com.padua;
 
 /*
- * PRODUTO (versão da aula 07)
+ * PRODUTO (versão da aula 08)
  *
  * O que mudou em relação à versão das aulas 05/06:
  *
@@ -12,6 +12,10 @@ package br.com.padua;
  *
  * 2. Associação (aula 07): categoria deixou de ser String e passou a ser
  *    um objeto Categoria. Produto "tem uma" referência para Categoria.
+ *
+ * 3. Herança (aula 08): Produto passa a ser a classe MÃE de ProdutoDigital.
+ *    Nada mudou aqui dentro: a filha herda tudo e sobrescreve só
+ *    temEstoque e baixarEstoque.
  */
 public class Produto {
 
@@ -98,6 +102,15 @@ public class Produto {
             return;
         }
         this.estoque += quantidade;
+    }
+
+    /*
+     * FRETE (aula 09): por padrão, produto não tem frete (0.0).
+     * ProdutoFisico SOBRESCREVE com a regra dele. ProdutoDigital herda o
+     * zero e não precisa escrever nada: arquivo não vai de caminhão.
+     */
+    public Double calcularFrete() {
+        return 0.0;
     }
 
     // Mesma regra da aula 05. Agora altera o preço DE CATÁLOGO do produto.
