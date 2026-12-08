@@ -12,6 +12,7 @@ public class Main {
         Categoria eletronicos = new Categoria(1, "Eletrônicos");
         Categoria livros = new Categoria(2, "Livros");
 
+
         Produto mouse = new Produto(1, "Mouse sem fio", 80.0, 10, eletronicos);
         Produto teclado = new Produto(2, "Teclado mecânico", 250.0, 5, eletronicos);
         Produto livroJava = new Produto(3, "Livro Java para Iniciantes", 120.0, 3, livros);
