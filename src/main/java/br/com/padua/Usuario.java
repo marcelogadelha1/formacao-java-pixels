@@ -18,7 +18,7 @@ package br.com.padua;
  * public (getNome, setEmail, autenticar...), mas não enxergam os
  * atributos private da mãe: dentro de Administrador, usamos getNome().
  */
-public class Usuario {
+public abstract class Usuario {
 
     private Integer id;
     private String nome;
@@ -74,4 +74,6 @@ public class Usuario {
     public void exibirDados() {
         System.out.println("Usuário #" + id + ": " + nome + " <" + email + ">");
     }
+
+    public abstract String getPerfil();
 }

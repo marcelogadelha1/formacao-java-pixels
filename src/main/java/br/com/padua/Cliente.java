@@ -58,4 +58,9 @@ public class Cliente extends Usuario {
         super.exibirDados();
         System.out.println("  Cliente | CPF " + cpf + " | tel. " + telefone + " | " + endereco);
     }
+
+    @Override
+    public String getPerfil() {
+        return "CLIENTE";
+    }
 }

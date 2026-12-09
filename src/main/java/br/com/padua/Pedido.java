@@ -117,4 +117,9 @@ public class Pedido {
                 + " | Desconto: " + percentualDesconto + "%"
                 + " | Total: R$ " + String.format("%.2f", calcularTotal()));
     }
+
+    public void pagar(Pagamento pagamento) {
+        if (!fechado) { / feche antes/ return; }
+        if (pago) { / já está pago/ return; }
+    }
 }

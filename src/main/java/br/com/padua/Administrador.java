@@ -45,4 +45,9 @@ public class Administrador extends Usuario {
         super.exibirDados();
         System.out.println("  Administrador | cargo: " + cargo);
     }
+
+    @Override
+    public String getPerfil() {
+        return "ADMINISTRADOR";
+    }
 }

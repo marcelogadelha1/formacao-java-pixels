@@ -1,5 +1,8 @@
 package br.com.padua;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /*
  * AULA 08 - Herança e reutilização.
  * Usuario -> Cliente / Administrador e Produto -> ProdutoDigital.
@@ -37,7 +40,6 @@ public class Main {
         carlos.reporEstoque(livroJava, 2);
 
 
-
         // 4. Sobrescrita (@Override): cada um exibe os dados do seu jeito.
         ana.exibirDados();
         carlos.exibirDados();
@@ -61,5 +63,25 @@ public class Main {
         // Não compila (descomente em aula para mostrar o erro):
         // ana.reajustarPreco(mouse, 1.0);   // error: cannot find symbol (Cliente não é Administrador)
         // carlos.getCpf();                  // error: cannot find symbol (Administrador não tem CPF)
+
+        Usuario u = carlos;
+        u.exibirDados();
+
+        List<Usuario> usuarios = new ArrayList<>();
+        usuarios.add(ana);
+        usuarios.add(carlos);
+        Cliente bia = new Cliente(2, "Bia", "bia@email.com", "85999909999", "Rua B, 10", "12345678977");
+        usuarios.add(bia);
+        for (Usuario usuario : usuarios) {
+            usuario.exibirDados();
+            System.out.println(usuario.getPerfil());
+        }
+        for (Usuario usuario : usuarios) {
+            if (usuario instanceof Administrador admin) {
+                admin.reporEstoque(livroJava, 1);
+            } else if (usuario instanceof Cliente cliente) {
+                System.out.println(cliente.getNome() + " mora em " + cliente.getEndereco());
+            }
+        }
     }
 }
