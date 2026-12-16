@@ -37,5 +37,6 @@ public class PagamentoCartao implements Pagamento {
                    + " recusado: parcelas de 1 a 6.");
         }
         System.out.println("Cartão final " + ultimosDigitos + " aprovado: " + parcelas + "x de R$ ");
+        return true;
     }
 }

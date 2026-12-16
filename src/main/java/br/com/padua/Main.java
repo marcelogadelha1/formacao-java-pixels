@@ -113,10 +113,10 @@ public class Main {
                     + String.format("%.2f", forma.calcularValorFinal(pedido.calcularTotalComFrete())));
         }
 
-        pedido.pagar(new PagamentoCartao("4321", 9));    // recusado: o pedido continua FECHADO
-        pedido.pagar(new PagamentoPix("ana@email.com")); // aprovado
-        pedido.pagar(new PagamentoBoleto());             // já está pago
-        System.out.println("Status do pedido: " + pedido.getStatus());
+       // pedido.pagar(new PagamentoCartao("4321", 9));    // recusado: o pedido continua FECHADO
+       // pedido.pagar(new PagamentoPix("ana@email.com")); // aprovado
+       // pedido.pagar(new PagamentoBoleto());             // já está pago
+      //  System.out.println("Status do pedido: " + pedido.getStatus());
 
         // 7. EXERCÍCIO 1 (slide 24): Vale-presente sem mexer no Pedido.
         System.out.println("== Exercício 1: Vale-presente ==");
@@ -124,7 +124,7 @@ public class Main {
         carrinhoVale.adicionar(mouse, 2);
         carrinhoVale.adicionar(cursoJava, 1);
         Pedido pedidoVale = carrinhoVale.finalizarCompra();
-        PagamentoValePresente vale = new PagamentoValePresente(300.0);
+        PagamentoValeRefeicao vale = new PagamentoValeRefeicao();
         pedidoVale.pagar(vale);                              // total 359,90: saldo insuficiente
         PagamentoValePresente valeGrande = new PagamentoValePresente(500.0);
         pedidoVale.pagar(valeGrande);                        // aprovado
