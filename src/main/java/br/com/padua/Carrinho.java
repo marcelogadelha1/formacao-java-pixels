@@ -1,5 +1,9 @@
 package br.com.padua;
 
+import br.com.marcelo.exception.EstoqueInsuficienteException;
+import br.com.marcelo.exception.PedidoInvalidoException;
+import br.com.marcelo.exception.RegradeNegocioException;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -83,8 +87,7 @@ public class Carrinho {
             return;
         }
         if (!produto.temEstoque(quantidade)) {
-            System.out.println("Estoque insuficiente de " + produto.getNome() + ".");
-            return;
+            throw new RegradeNegocioException("Quantidade inválida");
         }
         itens.add(new ItemCarrinho(produto, quantidade));
         System.out.println(quantidade + "x " + produto.getNome() + " entrou no carrinho de " + cliente.getNome() + ".");
@@ -183,14 +186,17 @@ public class Carrinho {
      */
     public Pedido finalizarCompra() {
         if (itens.isEmpty()) {
-            System.out.println("Carrinho vazio: nada para finalizar.");
-            return null;
+            throw new PedidoInvalidoException(
+                    "Carrinho vazio: nada para finalizar.");
         }
         for (ItemCarrinho item : itens) {
             if (!item.getProduto().temEstoque(item.getQuantidade())) {
-                System.out.println("Estoque insuficiente de " + item.getProduto().getNome() + ". Compra não finalizada.");
-                return null;
+               throw new EstoqueInsuficienteException(
+                       item.getProduto().getNome(),
+                       item.getQuantidade(),
+                       item.getProduto().getEstoque());
             }
+            //  cria Pedido, fecha e limpa carrinho...
         }
         Pedido pedido = new Pedido(cliente);
         for (ItemCarrinho item : itens) {
@@ -220,4 +226,5 @@ public class Carrinho {
                 + " | Desconto: " + percentualDesconto + "%"
                 + " | Total: R$ " + String.format("%.2f", calcularTotal()));
     }
+
 }

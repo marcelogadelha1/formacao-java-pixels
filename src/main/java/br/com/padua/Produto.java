@@ -1,5 +1,7 @@
 package br.com.padua;
 
+import br.com.marcelo.exception.DadoInvalidoException;
+
 /*
  * PRODUTO (versão da aula 08)
  *
@@ -70,8 +72,8 @@ public class Produto {
 
     public void setPreco(Double preco) {
         if (preco == null || preco < 0) {
-            System.out.println("Preço inválido para " + this.nome + ". Valor recusado: " + preco);
-            return;
+           throw new DadoInvalidoException(
+                   "Preço inválido para " + this.nome + ": " + preco);
         }
         this.preco = preco;
     }

@@ -1,5 +1,7 @@
 package br.com.padua;
 
+import br.com.marcelo.exception.DadoInvalidoException;
+
 /*
  * AULA 08 - HERANÇA: a classe MÃE (superclasse)
  *
@@ -63,8 +65,9 @@ public abstract class Usuario {
 
     public void definirSenha(String senha) {
         if (senha == null || senha.length() < 6) {
-            System.out.println("Senha recusada para " + nome + ": mínimo de 6 caracteres.");
-            return;
+            throw new DadoInvalidoException(
+                    "Senha recusada para " + nome
+                    + ": mínimo de 6 caracteres.");
         }
         this.senha = senha;
         System.out.println("Senha de " + nome + " definida.");

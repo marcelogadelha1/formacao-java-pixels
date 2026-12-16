@@ -1,5 +1,9 @@
 package br.com.padua;
 
+import br.com.marcelo.exception.DadoInvalidoException;
+import br.com.marcelo.exception.EstoqueInsuficienteException;
+import br.com.marcelo.exception.RegradeNegocioException;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,6 +26,11 @@ public class Main {
         Categoria cursos = new Categoria(3, "Cursos online");
 
         Produto mouse = new Produto(1, "Mouse sem fio", 80.0, 10, informatica);
+        try {
+        mouse.setPreco(-50.0);
+        } catch (DadoInvalidoException e) {
+            System.out.println("Erro capturado: " + e.getMessage());
+        }
         Produto livroJava = new Produto(3, "Livro Java para Iniciantes", 120.0, 3, livros);
         ProdutoDigital cursoJava = new ProdutoDigital(4, "Curso Java Online", 199.9, cursos, "https://loja.com/download/curso-java");
 
@@ -73,7 +82,18 @@ public class Main {
         System.out.println("== 5. Item abstrato ==");
         Carrinho carrinho = new Carrinho(ana);
         carrinho.adicionar(mouse, 2);
-        carrinho.adicionar(notebook, 1);
+        try {
+            carrinho.adicionar(notebook, 10);
+        }
+        catch (EstoqueInsuficienteException e) {
+            System.out.println("Erro capturado: " + e.getMessage());
+            System.out.println("Sugestão: adicione no máximo"
+            + e.getDisponivel() + "unidade(s) de "
+            + e.getNomeProduto() + ".");
+        }
+        catch (RegradeNegocioException e){
+            System.out.println("Erro capturado: " + e.getMessage());
+        }
         carrinho.adicionar(cursoJava, 1);
         for (Item item : carrinho.getItens()) {   // lista de Item: tanto faz a filha
             System.out.println(item.getDescricao() + " = R$ " + String.format("%.2f", item.getSubtotal()));
